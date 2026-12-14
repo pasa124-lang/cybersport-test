@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест: Киберспорт и фиджитал спорт</title>
+<meta name="description" content="Интерактивный тест по теме «Киберспорт и фиджитал спорт» — 12 вопросов разных типов с автопроверкой и пояснениями.">
+<style>
+  :root{
+    --bg:#0d1021;
+    --panel:#171b33;
+    --panel-2:#1e2342;
+    --line:#2b3160;
+    --ink:#eef1ff;
+    --muted:#9aa3d0;
+    --accent:#5b8cff;
+    --accent-2:#a86bff;
+    --good:#35d07f;
+    --bad:#ff5d6c;
+    --amber:#ffc05b;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 500px at 85% -10%, rgba(94,115,255,.22), transparent 60%),
+      radial-gradient(900px 460px at -10% 20%, rgba(168,107,255,.16), transparent 55%),
+      var(--bg);
+    min-height:100vh;
+    line-height:1.55;
+  }
+  .wrap{max-width:840px;margin:0 auto;padding:26px 18px 70px;}
+
+  .hero{
+    text-align:center;
+    padding:44px 20px 30px;
+    background:linear-gradient(160deg, rgba(94,123,255,.18), rgba(168,107,255,.08) 60%, transparent);
+    border-radius:22px;
+    border:1px solid var(--line);
+    margin-bottom:26px;
+  }
+  .kicker{
+    display:inline-block;
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    font-size:12px;
+    color:var(--accent-2);
+    margin-bottom:10px;
+    font-weight:700;
+  }
+  h1{font-size:clamp(26px,4.6vw,40px);margin:.1em 0 .35em;line-height:1.15;}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .sub{color:var(--muted);max-width:560px;margin:.2em auto 0;font-size:15px;}
+  .meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px;}
+  .chip{border:1px solid var(--line);background:rgba(23,27,51,.7);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:13px;}
+  .chip b{color:var(--ink);font-weight:700;}
+
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 22px 24px;
+    margin-bottom:20px;
+  }
+  .qhead{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;}
+  .qnum{
+    flex:none;
+    width:34px;height:34px;
+    display:grid;place-items:center;
+    border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#fff;font-weight:800;font-size:15px;
+  }
+  .qtype{color:var(--accent-2);font-size:12px;letter-spacing:.05em;font-weight:700;}
+  h3{font-size:19px;margin:.1em 0 .5em;line-height:1.4;}
+  .art{display:block;margin:14px auto 18px;max-width:100%;width:auto;}
+  .art-box{border:1px solid var(--line);border-radius:12px;background:#0c0f20;padding:10px;margin:6px 0 16px;display:flex;justify-content:center;}
+
+  .options{display:flex;flex-direction:column;gap:9px;margin-top:6px;}
+  label.opt{
+    display:flex;align-items:center;gap:12px;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-radius:11px;
+    padding:12px 14px;
+    cursor:pointer;
+    transition:border-color .15s, background .15s, transform .05s;
+  }
+  label.opt:hover{border-color:var(--accent);background:#232848;}
+  label.opt input{margin:0;width:17px;height:17px;accent-color:var(--accent);flex:none;}
+  label.opt .olabel{flex:1;}
+  label.opt.correct{border-color:var(--good);background:rgba(53,208,127,.12);}
+  label.opt.wrong{border-color:var(--bad);background:rgba(255,93,108,.12);}
+  label.opt.disabled{cursor:default;pointer-events:none;}
+
+  input[type=text],textarea{
+    width:100%;margin-top:6px;
+    background:var(--panel-2);border:1px solid var(--line);border-radius:11px;
+    color:var(--ink);padding:12px 14px;font-size:16px;font-family:inherit;
+  }
+  input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent);}
+  textarea{min-height:92px;resize:vertical;}
+  .hint-u{font-size:13px;color:var(--muted);margin-top:8px;}
+
+  .seq{display:flex;flex-direction:column;gap:8px;}
+  .seq-item{
+    background:var(--panel-2);border:1px solid var(--line);border-radius:11px;
+    padding:10px 12px;display:flex;align-items:center;gap:12px;cursor:grab;color:var(--ink);font-size:15px;
+  }
+  .seq-item.dragging{opacity:.5;border-color:var(--accent);}
+  .seq-item.droptarget{border-color:var(--accent-2);}
+  .seq-item .grip{color:var(--muted);font-weight:700;flex:none;}
+  .seq-item .pos{flex:none;width:26px;height:26px;border-radius:8px;background:var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink);}
+  .seq-item .stext{flex:1;}
+  .seq-item .seq-btns{display:flex;gap:6px;flex:none;}
+  .seq-item .seq-btns button{
+    background:var(--line);color:var(--ink);border:none;border-radius:7px;
+    width:30px;height:30px;font-size:13px;cursor:pointer;padding:0;
+  }
+  .seq-item .seq-btns button:hover{background:var(--accent);}
+  .seq-item .seq-btns button:disabled{opacity:.35;cursor:not-allowed;background:var(--line);}
+  .match{display:flex;flex-direction:column;gap:10px;}
+  .mrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .mleft{flex:1;min-width:180px;font-weight:600;}
+  select{margin:4px 0;
+    background:var(--panel-2);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:9px 10px;font-size:15px;font-family:inherit;min-width:230px;
+  }
+  select:focus{outline:none;border-color:var(--accent);}
+  select.correct{border-color:var(--good);}
+  select.wrong{border-color:var(--bad);}
+
+  .feedback{
+    display:none;
+    margin-top:16px;padding:14px 16px;border-radius:11px;
+    border:1px solid var(--line);background:var(--panel-2);
+    font-size:15px;
+  }
+  .feedback.on{display:block;}
+  .feedback.good{border-color:var(--good);}
+  .feedback.bad{border-color:var(--bad);}
+  .feedback .bar{display:flex;gap:10px;align-items:center;font-weight:700;margin-bottom:4px;}
+  .feedback.good .bar{color:var(--good);}
+  .feedback.bad .bar{color:var(--bad);}
+  .expo{color:var(--muted);}
+
+  .actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px;}
+  button{
+    font-family:inherit;font-size:15px;font-weight:700;
+    padding:12px 22px;border-radius:11px;border:1px solid transparent;cursor:pointer;
+    transition:.15s;
+  }
+  .btn-check{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;}
+  .btn-check:hover{filter:brightness(1.08);}
+  button:disabled{opacity:.45;cursor:not-allowed;filter:none;}
+  .btn-ghost{background:transparent;color:var(--muted);border-color:var(--line);}
+  .btn-ghost:hover{color:var(--ink);border-color:var(--accent);}
+
+  .result{
+    text-align:center;
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:36px 24px;
+  }
+  .result .score{font-size:56px;font-weight:800;line-height:1;}
+  .result .score small{font-size:22px;color:var(--muted);font-weight:600;}
+  .grade{font-size:20px;margin-top:8px;}
+  .result .progress{height:12px;border-radius:999px;background:var(--panel-2);overflow:hidden;max-width:360px;margin:18px auto;}
+  .result .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));}
+  .msg{color:var(--muted);margin-top:10px;max-width:480px;margin-left:auto;margin-right:auto;}
+  .legend{list-style:none;padding:0;margin:14px auto;max-width:460px;display:flex;flex-direction:column;gap:7px;color:var(--muted);font-size:14px;text-align:left;}
+  .legend li{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;background:var(--panel-2);border:1px solid var(--line);border-radius:9px;}
+  .legend b{color:var(--ink);}
+
+  .filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:22px;}
+  .filters button{border-color:var(--line);background:var(--panel);color:var(--muted);padding:8px 14px;font-size:13px;font-weight:600;}
+  .filters button.active{color:#fff;border-color:var(--accent);background:rgba(91,140,255,.2);}
+
+  .print-note{text-align:center;color:var(--muted);font-size:13px;margin-top:26px;}
+
+  .sheet-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px;margin-bottom:20px;font-size:14px;}
+  .sheet-panel h3{margin:.1em 0 .5em;font-size:17px;}
+  .sheet-panel input{width:100%;margin-top:6px;background:var(--panel-2);border:1px solid var(--line);border-radius:11px;color:var(--ink);padding:11px 13px;font-size:14px;font-family:inherit;}
+  .sheet-panel input:focus{outline:none;border-color:var(--accent);}
+  .sheet-hint{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.5;}
+  .sbtn{margin-top:12px;background:linear-gradient(135deg,var(--good),#1f9d5d);color:#05240f;border:none;}
+  .sbtn:hover{filter:brightness(1.06);}
+  .sstatus{margin-top:10px;font-size:13px;color:var(--muted);}
+  .sstatus.ok{color:var(--good);}
+  .sstatus.err{color:var(--bad);}
+  footer{margin-top:40px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px;}
+  @media(max-width:520px){
+    .card{padding:16px 14px;}
+    .qnum{width:30px;height:30px;font-size:14px;}
+    .pagerl{display:flex;justify-content:space-between;gap:10px;margin-bottom:14px;}
+  }
+  @media print{
+    body{background:#fff;color:#111;}
+    .card{border:1px solid #bbb;background:#fff;}
+    .hide-print{display:none !important;}
+    .seq-item,label.opt{border-color:#bbb;background:#f4f4f4;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="kicker">Интерактивный тест · 12 вопросов</span>
+    <h1>Киберспорт <em>&amp;</em> фиджитал спорт</h1>
+    <p class="sub">Проверьте знания о компьютерном спорте и гибридных дисциплинах: термины, жанры игр, крупные турниры и правила фиджитал-движения.</p>
+    <div class="meta">
+      <span class="chip"><b id="qDone">0</b>/12 пройдено</span>
+      <span class="chip"><b id="qScore">0</b> <span id="scoreWord">баллов</span></span>
+      <span class="chip">типов заданий: <b>8</b></span>
+      <span class="chip" id="qFilter">все вопросы</span>
+    </div>
+  </header>
+
+  <div class="filters" id="filters" aria-label="Фильтр по типу вопроса"></div>
+
+  <main id="questions"></main>
+
+  <div class="actions hide-print" id="nav">
+    <button class="btn-check" id="checkBtn">Проверить</button>
+  </div>
+  <p class="print-note hide-print">Результат автоматически пересчитывается. Для отчёта можно распечатать страницу или сохранить её в PDF.</p>
+
+  <footer>Учебный тест по дисциплине «Информатика и ИКТ» · режим самопроверки</footer>
+</div>
+
+<script>
+/* ============================================================
+   Иллюстрации-иконки (inline SVG), чтобы файл был автономным.
+   ============================================================ */
+var SVG = {
+  trophy: '<svg class="art" width="300" height="140" viewBox="0 0 300 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Кубок победителя"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd270"/><stop offset="1" stop-color="#b98212"/></linearGradient></defs><path d="M110 30h80v12a15 15 0 0 1-15 15h-50a15 15 0 0 1-15-15z" fill="url(#g1)"/><rect x="104" y="40" width="92" height="34" rx="8" fill="url(#g1)"/><path d="M100 40h100v22a50 50 0 0 1-50 50h0a50 50 0 0 1-50-50z" fill="url(#g1)"/><rect x="138" y="112" width="24" height="20" rx="4" fill="#c8a24a"/><rect x="116" y="132" width="68" height="8" rx="4" fill="#c8a24a"/><text x="150" y="78" text-anchor="middle" font-size="30" fill="#0d1021">1</text></svg>',
+  joystick: '<svg class="art" width="300" height="140" viewBox="0 0 300 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Игровой контроллер"><rect x="70" y="58" width="160" height="66" rx="28" fill="#1e2342" stroke="#5b8cff" stroke-width="3"/><rect x="128" y="40" width="44" height="46" rx="12" fill="#5b8cff"/><circle cx="95" cy="80" r="7" fill="#ff5d6c"/><circle cx="205" cy="80" r="7" fill="#35d07f"/><circle cx="150" cy="95" r="6" fill="#ffc05b"/><path d="M130 90h40" stroke="#a86bff" stroke-width="4" stroke-linecap="round"/><text x="150" y="130" text-anchor="middle" font-size="13" fill="#9aa3d0">геймпад · джойстик</text></svg>',
+  rocket: '<svg class="art" width="150" height="150" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ракета — киберспорт"><path d="M75 10 C95 38 100 52 100 78 a25 25 0 0 1-50 0 C50 52 55 38 75 10z" fill="url(#rock)"/><defs><linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1ff"/><stop offset="1" stop-color="#a86bff"/></linearGradient></defs><rect x="66" y="84" width="18" height="34" rx="4" fill="#5b8cff"/><path d="M50 96c-14 8-20 22-22 42l30-8 10-12-18-22z" fill="#ffc05b"/><path d="M100 96c14 8 20 22 22 42l-30-8-10-12 18-22z" fill="#ffc05b"/><circle cx="75" cy="52" r="8" fill="#5b8cff"/></svg>',
+  chess: '<svg class="art" width="300" height="140" viewBox="0 0 300 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема шахматного короля"><g transform="translate(96 18)"><rect x="18" y="0" width="36" height="58" rx="6" fill="#a86bff"/><circle cx="36" cy="14" r="9" fill="#a86bff"/><rect x="6" y="58" width="60" height="10" rx="3" fill="#5b8cff"/><rect x="16" y="68" width="40" height="44" rx="5" fill="#5b8cff"/><path d="M-12 118h96" stroke="#ffc05b" stroke-width="8" stroke-linecap="round"/></g><text x="150" y="132" text-anchor="middle" font-size="13" fill="#9aa3d0">позиция имеет значение</text></svg>',
+  people: '<svg class="art" width="300" height="130" viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Команда и зрители"><circle cx="70" cy="40" r="16" fill="#5b8cff"/><path d="M40 96c0-24 16-38 30-38s30 14 30 38z" fill="#5b8cff"/><circle cx="170" cy="40" r="16" fill="#a86bff"/><path d="M140 96c0-24 16-38 30-38s30 14 30 38z" fill="#a86bff"/><circle cx="250" cy="48" r="14" fill="#35d07f"/><path d="M226 96c0-22 12-34 24-34s24 12 24 34z" fill="#35d07f"/><line x1="110" y1="114" x2="160" y2="114" stroke="#ffc05b" stroke-width="6" stroke-linecap="round"/><text x="180" y="98" font-size="26" text-anchor="middle" fill="#ffc05b">+</text></svg>',
+  dresscode: '<svg class="art" width="300" height="130" viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Турнир и правила"><rect x="50" y="24" width="90" height="70" rx="10" fill="#1e2342" stroke="#5b8cff" stroke-width="3"/><path d="M60 34l20-12 20 12" fill="#5b8cff"/><rect x="160" y="34" width="90" height="60" rx="10" fill="#1e2342" stroke="#a86bff" stroke-width="3"/><circle cx="205" cy="54" r="10" fill="#ffc05b"/><line x1="188" y1="82" x2="222" y2="82" stroke="#35d07f" stroke-width="4" stroke-linecap="round"/><rect x="120" y="108" width="60" height="8" rx="4" fill="#ff5d6c"/><text x="150" y="124" text-anchor="middle" font-size="13" fill="#9aa3d0">правила и форма</text></svg>',
+  timing: '<svg class="art" width="300" height="130" viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Время ответа"><circle cx="150" cy="62" r="40" fill="none" stroke="#5b8cff" stroke-width="6"/><path d="M150 62 L172 40" stroke="#a86bff" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="62" r="8" fill="#ffc05b"/><text x="150" y="122" text-anchor="middle" font-size="13" fill="#9aa3d0">контрольный режим · время</text></svg>'
+};
+
+/* ============================================================
+   Вопросы: типы
+   single    — один из списка
+   multi     — несколько из списка
+   yn        — верно/неверно
+   short     — короткий ответ (открытая форма)
+   fill      — дополнение (вписать пропущенное)
+   seq       — правильная последовательность
+   match     — установление соответствия
+   essay     — свободное изложение
+   ============================================================ */
+var QUESTIONS = [
+  {
+    type:"single", title:"Множественный выбор",
+    q:"Что такое киберспорт в официальном определении?",
+    art:"joystick",
+    options:["Компьютерная игра, в которую играют в одиночку для развлечения","Соревновательная деятельность, в которой участники соревнуются с помощью компьютерных технологий в играх"],
+    correct:1,
+    points:1,
+    expo:"Киберспорт — это вид соревновательной деятельности с использованием компьютерных технологий и специально подготовленной среды, где результаты зависят от физических и интеллектуальных действий игроков."
+  },
+  {
+    type:"single", title:"Один из списка",
+    q:"Какая организация признана главной международной федерацией киберспорта?",
+    options:["IOC (МОК)","IeSF (Международная федерация киберспорта)","FIFA","NBA"],
+    correct:1,
+    points:1,
+    expo:"IeSF (International Esports Federation) — международная федерация киберспорта. Международный олимпийский комитет (IOC) признал киберспорт видом спорта, но отдельной федерацией является IeSF."
+  },
+  {
+    type:"yn", title:"Верно / Неверно",
+    q:"Верно ли, что результат в киберспорте зависит только от скорости реакции и не требует стратегического мышления?",
+    art:"chess",
+    options:["Верно","Неверно"],
+    correct:1,
+    points:1,
+    expo:"Утверждение неверно. Киберспорт требует сочетания быстроты реакции, стратегического и тактического мышления, командной работы и концентрации."
+  },
+  {
+    type:"multi", title:"Несколько из списка",
+    q:"Какие из перечисленных дисциплин относятся к популярным киберспортивным жанрам?",
+    art:"joystick",
+    options:[
+      ["MOBA (например, Dota 2, League of Legends)",true],
+      ["Шутеры от первого лица (CS, Valorant)",true],
+      ["Кулинарные шоу",false],
+      ["Стратегии в реальном времени (StarCraft)",true]
+    ],
+    points:1,
+    expo:"К киберспортивным жанрам относят MOBA, шутеры и RTS-стратегии. Кулинарные шоу к соревновательным видеоиграм не относятся."
+  },
+  {
+    type:"fill", title:"Дополнение (открытая форма)",
+    q:"Впишите пропущенное слово: «Киберспорт иначе называют ______ спортом» (вид спорта, предполагающий соревнование в виртуальном пространстве).",
+    art:"rocket",
+    blank:"компьютер",
+    accept:["компьютерным","компьютерный","computer"],
+    points:1,
+    expo:"Киберспорт также называют компьютерным спортом — соревнования проводятся в виртуальном пространстве с использованием компьютерных технологий."
+  },
+  {
+    type:"single", title:"Один из списка",
+    q:"Сколько игроков одновременно участвуют в стандартном командном матче популярных MOBA-дисциплин?",
+    art:"joystick",
+    options:["2 игрока (1 на 1)","10 игроков (две команды по 5)","12 игроков (две команды по 6)"],
+    correct:1,
+    points:1,
+    expo:"В стандартном матче MOBA (например, Dota 2) соревнуются две команды по 5 игроков, всего 10 участников."
+  },
+  {
+    type:"seq", title:"Правильная последовательность",
+    q:"Расположите этапы становления киберспорта в правильной хронологической последовательности.",
+    art:"trophy",
+    items:["Появление первых арендных машин и турниров в аркадах","Возникновение локальных LAN-турниров с призовыми","Создание крупных международных лиг и чемпионатов","Признание киберспорта официальным видом спорта"],
+    correct:["Появление первых арендных машин и турниров в аркадах","Возникновение локальных LAN-турниров с призовыми","Создание крупных международных лиг и чемпионатов","Признание киберспорта официальным видом спорта"],
+    points:1,
+    expo:"Исторически киберспорт развивался от первых аркадных соревнований к LAN-турнирам, затем к международным лигам и, наконец, к официальному признанию вида спорта."
+  },
+  {
+    type:"match", title:"Установление соответствия",
+    q:"Сопоставьте турнир или факт с его описанием.",
+    options:[
+      {"left":"The International","right":["Чемпионат мира по Dota 2",true]},
+      {"left":"Физическая активность в фиджитал-спорте","right":["Неотъемлемая часть (классика + цифра)",true]},
+      {"left":"Классический спорт","right":["Обычные соревнования без цифровых технологий",true]},
+    ],
+    rands:[
+      "Чемпионат мира по Dota 2",
+      "Неотъемлемая часть (классика + цифра)",
+      "Обычные соревнования без цифровых технологий",
+      "Только виртуальное пространство"
+    ],
+    points:1,
+    expo:"The International — чемпионат по Dota 2. В фиджитал-спорте физическая активность сочетается с цифровыми дисциплинами, а классический спорт проводится без обязательного использования цифровых технологий."
+  },
+  {
+    type:"yn", title:"Верно / Неверно",
+    q:"Верно ли, что «фиджитал спорт» объединяет классическую физическую активность и цифровые технологии в одном соревновании?",
+    art:"people",
+    options:["Верно","Неверно"],
+    correct:0,
+    points:1,
+    expo:"Термин «фиджитал» (physical + digital) означает объединение физической и цифровой активности. В фиджитал-спорте один матч включает и физические, и виртуальные компоненты."
+  },
+  {
+    type:"multi", title:"Несколько из списка",
+    q:"Какие утверждения о фиджитал-спорте верны?",
+    art:"dresscode",
+    options:[
+      ["Физическая форма спортсмена играет важную роль",true],
+      ["Дисциплина может состоять из цифрового и физического этапов",true],
+      ["Фиджитал-спорт существует только в виде симуляторов без движения",false],
+      ["Формат «Игры Будущего» — один из примеров фиджитал-соревнований",true]
+    ],
+    points:1,
+    expo:"В фиджитал-спорте важны и цифровые навыки, и физическая подготовка. Примером служат «Игры Будущего», сочетающие классические и киберспортивные дисциплины."
+  },
+  {
+    type:"single", title:"Один из списка",
+    q:"Какой из этих критериев обязателен в контрольном режиме тестирования?",
+    art:"timing",
+    options:["Нет ограничения по времени","Установка времени для ответа на вопросы","Возможность бесконечных подсказок"],
+    correct:1,
+    points:1,
+    expo:"В контрольном режиме рекомендуется устанавливать время для ответа и использовать вопросы разной сложности, что повышает объективность проверки."
+  },
+  {
+    type:"essay", title:"Свободное изложение",
+    q:"Кратко объясните, чем киберспорт отличается от фиджитал-спорта (2–4 предложения).",
+    art:"people",
+    points:2,
+    keywords:["физическ","цифров","классич","симул","движ"],
+    expo:"Оценивается по наличию ключевых идей: киберспорт — соревнования в виртуальном пространстве, фиджитал-спорт объединяет физическую активность с цифровыми технологиями. За развёрнутый ответ — 2 балла, за частичный — 1."
+  }
+];
+
+/* ============================================================
+   Состояние и отрисовка
+   ============================================================ */
+var answers = new Array(QUESTIONS.length).fill(null);
+var checked = false;
+
+/* ============================================================
+   URL для сбора ответов (Google Apps Script).
+   Создатель сайта вписывает сюда свой URL один раз.
+   Участникам ничего вводить не нужно.
+   ============================================================ */
+var SCRIPT_URL_TARGET = "https://script.google.com/macros/s/AKfycbw9tooVCLHAB4PnA8DPv4B7RODoFnwNZB6qYluvpJb-8vjujPpfyCPGGY8zAhKpceWI/exec";
+
+var container = document.getElementById("questions");
+var nav = document.getElementById("nav");
+var checkBtn = document.getElementById("checkBtn");
+
+function typeLabel(t){
+  var m = {
+    single:"Один из списка", multi:"Несколько из списка", yn:"Верно / Неверно",
+    short:"Короткий ответ", fill:"Дополнение", seq:"Последовательность",
+    match:"Соответствие", essay:"Свободное изложение"
+  };
+  return m[t] || t;
+}
+
+/* заглушки для картинок не нужны — SVG встроены */
+
+function legendFor(q, t){
+  var L = {};
+  if(t === "single") L[0] = {full:"а",1:"б",2:"в"};
+  return L;
+}
+
+function artHTML(item, size){
+  var id = typeof item==="string"? item : (item.art||"");
+  return (SVG[id]||"");
+}
+
+/* Элемент выбора ответа (radio/checkbox/yn) */
+function optHTML(q, t, i, label, qidx){
+  var inp = t==="multi" ? "checkbox" : "radio";
+  return '<label class="opt" data-idx="'+i+'">'+
+    '<input type="'+inp+'" name="q'+qidx+'" value="'+i+'">'+
+    '<span class="olabel">'+label+'</span></label>';
+}
+
+function renderQ(q, idx, t){
+  var html = '<article class="card" data-idx="'+idx+'">';
+  html += '<div class="qhead"><span class="qnum">'+(idx+1)+'</span>';
+  html += '<span class="qtype">'+typeLabel(t)+'</span></div>';
+  html += '<h3>'+q.q+'</h3>';
+  var a = artHTML(q);
+  if(a) html += '<div class="art-box">'+a+'</div>';
+
+  html += '<div class="body">';
+  if(t==="yn"){
+    html += '<div class="options">';
+    q.options.forEach(function(op,i){
+      html += optHTML(q,t,i,'<span>'+(i===0?'Верно':'Неверно')+'</span>', idx);
+    });
+    html += '</div>';
+  } else if(t==="single"){
+    html += '<div class="options">';
+    q.options.forEach(function(op,i){
+      html += optHTML(q,t,i,'<span>'+op+'</span>', idx);
+    });
+    html += '</div>';
+  } else if(t==="multi"){
+    html += '<div class="options">';
+    q.options.forEach(function(op,i){
+      html += optHTML(q,t,i,'<span>'+op[0]+'</span>', idx);
+    });
+    html += '</div>';
+  } else if(t==="short"){
+    html += '<input type="text" class="short" placeholder="Введите ответ…" aria-label="Ваш ответ">';
+  } else if(t==="fill"){
+    html += '<input type="text" class="fill" placeholder="Введите пропущенное слово…" aria-label="Пропущенное слово">';
+  } else if(t==="essay"){
+    html += '<textarea class="essay" placeholder="Напишите ответ…" aria-label="Развёрнутый ответ"></textarea>';
+  } else if(t==="seq"){
+    html += '<div class="seq">'+q.items.map(function(it,i){
+      return '<div class="seq-item" data-i="'+i+'" draggable="true"><span class="grip">⋮⋮</span><span class="pos">'+(i+1)+'</span><span class="stext">'+it+'</span><span class="seq-btns"><button type="button" class="up" aria-label="Переместить вверх">▲</button><button type="button" class="dn" aria-label="Переместить вниз">▼</button></span></div>';
+    }).join('')+'</div><div class="hint-u">Перетаскивайте элементы или используйте кнопки ▲/▼.</div>';
+  } else if(t==="match"){
+    html += '<div class="match">'+q.options.map(function(m,i){
+      return '<div class="mrow" data-idx="'+i+'"><span class="mleft">'+m.left+'</span><select class="matchsel" data-idx="'+i+'" aria-label="Выбор для: '+m.left+'"><option value="">— выберите —</option>'+q.rands.map(function(r,j){
+        return '<option value="'+j+'">'+r+'</option>';
+      }).join('')+'</select></div>';
+    }).join('')+'</div>';
+  }
+  html += '</div>';
+  html += '<div class="feedback" aria-live="polite"><div class="bar"></div><div class="expo"></div></div>';
+  html += '</article>';
+  return html;
+}
+
+/* последовательность: сделать перетаскиваемой */
+function updateSeqBtns(list){
+  var items = Array.prototype.slice.call(list.children);
+  items.forEach(function(el,i){
+    var up = el.querySelector(".up"), dn = el.querySelector(".dn");
+    if(up) up.disabled = (i===0);
+    if(dn) dn.disabled = (i===items.length-1);
+  });
+  updateSeqNums(list);
+}
+function setupSeq(card){
+  var list = card.querySelector(".seq");
+  if(!list) return;
+  var dragging = null;
+
+  /* кнопки вверх/вниз */
+  list.addEventListener("click", function(e){
+    var item = e.target.closest(".seq-item");
+    if(!item) return;
+    if(e.target.classList.contains("up")){
+      var prev = item.previousElementSibling;
+      if(prev){ e.preventDefault(); list.insertBefore(item, prev); }
+    } else if(e.target.classList.contains("dn")){
+      var next = item.nextElementSibling;
+      if(next){ e.preventDefault(); list.insertBefore(next, item); }
+    }
+    updateSeqBtns(list);
+  });
+
+  /* drag & drop */
+  list.addEventListener("dragstart", function(e){
+    var item = e.target.closest(".seq-item");
+    if(!item) return;
+    dragging = item;
+    item.classList.add("dragging");
+    e.dataTransfer.effectAllowed = "move";
+    try { e.dataTransfer.setData("text/plain", String(item.dataset.i)); } catch(err){}
+  });
+  list.addEventListener("dragend", function(e){
+    if(dragging){ dragging.classList.remove("dragging"); dragging = null; }
+    Array.prototype.forEach.call(list.querySelectorAll(".droptarget"), function(el){ el.classList.remove("droptarget"); });
+  });
+  list.addEventListener("dragover", function(e){
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+    var over = e.target.closest(".seq-item");
+    if(over && dragging && over!==dragging){
+      Array.prototype.forEach.call(list.querySelectorAll(".droptarget"), function(el){ el.classList.remove("droptarget"); });
+      over.classList.add("droptarget");
+    }
+  });
+  list.addEventListener("drop", function(e){
+    e.preventDefault();
+    var over = e.target.closest(".seq-item");
+    if(dragging && over && over!==dragging){
+      var items = Array.prototype.slice.call(list.children);
+      var from = items.indexOf(dragging);
+      var to = items.indexOf(over);
+      items.splice(from,1);
+      to = items.indexOf(over);
+      items.splice(to,0,dragging);
+      while(list.firstChild) list.removeChild(list.firstChild);
+      items.forEach(function(it){ list.appendChild(it); });
+    }
+    updateSeqBtns(list);
+  });
+
+  /* перетаскивание через touch */
+  list.addEventListener("touchstart", function(e){
+    var item = e.target.closest(".seq-item");
+    if(!item) return;
+    dragging = item;
+    item.classList.add("dragging");
+  });
+  list.addEventListener("touchmove", function(e){ e.preventDefault(); });
+  list.addEventListener("touchend", function(e){
+    var over = document.elementFromPoint(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+    if(dragging && over){
+      var t = over.closest(".seq-item");
+      if(t && t!==dragging){
+        var items = Array.prototype.slice.call(list.children);
+        var from = items.indexOf(dragging);
+        var to = items.indexOf(t);
+        items.splice(from,1);
+        to = items.indexOf(t);
+        items.splice(to,0,dragging);
+        while(list.firstChild) list.removeChild(list.firstChild);
+        items.forEach(function(it){ list.appendChild(it); });
+      }
+    }
+    if(dragging){ dragging.classList.remove("dragging"); dragging = null; }
+    updateSeqBtns(list);
+  });
+
+  updateSeqBtns(list);
+}
+function updateSeqNums(list){
+  Array.prototype.forEach.call(list.children, function(el,i){ el.querySelector(".pos").textContent = i+1; });
+}
+
+/* Собираем текущий ответ вопроса */
+function currentValue(q, t, card){
+  if(t==="single" || t==="yn"){
+    var r = card.querySelector('input[type="radio"]:checked');
+    return r ? parseInt(r.value,10) : null;
+  }
+  if(t==="multi"){
+    var sel = Array.prototype.slice.call(card.querySelectorAll('input[type="checkbox"]:checked'))
+      .map(i=>parseInt(i.value,10)).sort();
+    return sel;
+  }
+  if(t==="short") { var v = card.querySelector(".short").value.trim(); return v; }
+  if(t==="fill")  { var f = card.querySelector(".fill").value.trim().toLowerCase(); return f; }
+  if(t==="essay") { return card.querySelector(".essay").value.trim(); }
+  if(t==="seq"){
+    var order = Array.prototype.slice.call(card.querySelectorAll(".seq-item")).map(it=>parseInt(it.dataset.i,10));
+    var natural = order.map(function(_,i){return i;});
+    return JSON.stringify(order)===JSON.stringify(natural) ? null : order;
+  }
+  if(t==="match"){
+    var m = {};
+    Array.prototype.slice.call(card.querySelectorAll(".matchsel")).forEach(function(s,i){
+      m[i] = s.value;
+    });
+    return m;
+  }
+  return null;
+}
+
+/* Проверка одного вопроса */
+function isCorrect(q, t, val){
+  if(val===null || val===undefined) return false;
+  if(t==="single" || t==="yn") return val === q.correct;
+  if(t==="multi") return val.length===q.options.length && q.options.every(function(op,i){
+      var sel = val.indexOf(i)>=0; var want = op[1]; return sel===want;
+    });
+  if(t==="short"){
+    var s = val.toLowerCase().replace(/\s+/g," ").trim();
+    var cand = [String(q.correct).toLowerCase()].concat((q.accept||[]).map(String));
+    return cand.some(function(c){ return c.toLowerCase().replace(/\s+/g," ")===s; });
+  }
+  if(t==="fill"){
+    var f = val.replace(/[^а-яёa-z]/gi,"").toLowerCase();
+    var cand = [String(q.correct).toLowerCase()].concat((q.accept||[]).map(String))
+      .map(function(c){ return c.toLowerCase().replace(/[^а-яёa-z]/gi,""); });
+    return cand.indexOf(f)>=0;
+  }
+  if(t==="essay"){
+    var e = val.toLowerCase();
+    var k = (q.keywords||[]).filter(function(k){ return e.indexOf(k.toLowerCase())>=0; });
+    if(k.length>=2) return true;
+    return false; /* частичный засчитывается как +1 из 2 */
+  }
+  if(t==="seq"){
+    var order = val.map(function(i){ return q.items[parseInt(i,10)]; });
+    return JSON.stringify(order)===JSON.stringify(q.correct);
+  }
+  if(t==="match"){
+    return q.options.every(function(m,i){ 
+      var v = val[i];
+      if(v==="") return false;
+      return m.right[0]===q.rands[parseInt(v,10)];
+    });
+  }
+  return false;
+}
+
+function pointsFor(q, t, val){
+  if(!isCorrect(q,t,val)) return 0;
+  if(t==="essay"){
+    var e = val.toLowerCase();
+    var k = (q.keywords||[]).filter(function(k){ return e.indexOf(k.toLowerCase())>=0; });
+    return k.length>=2 ? q.points : 1;
+  }
+  return q.points||1;
+}
+
+/* показать пояснение и подсветить */
+function showFeedback(card, q, t, val, ok, pts, total){
+  var fb = card.querySelector(".feedback");
+  fb.classList.add("on");
+  fb.classList.toggle("good", ok);
+  fb.classList.toggle("bad", !ok);
+  var bar = fb.querySelector(".bar");
+  bar.textContent = ok ? ("✓ Верно · "+pts+" "+plural(pts,"балл","балла","баллов")+" / "+total)
+                       : "✗ Неверно";
+  var expo = fb.querySelector(".expo");
+  expo.textContent = q.expo || "";
+
+  /* подсветка вариантов */
+  if(t==="single" || t==="yn"){
+    Array.prototype.forEach.call(card.querySelectorAll("label.opt"), function(l,i){
+      l.classList.add("disabled");
+      if(i===q.correct) l.classList.add("correct");
+      else if(val!==null && val===i && i!==q.correct) l.classList.add("wrong");
+    });
+  } else if(t==="multi"){
+    Array.prototype.forEach.call(card.querySelectorAll("label.opt"), function(l,i){
+      l.classList.add("disabled");
+      if(q.options[i] && q.options[i][1]) l.classList.add("correct");
+      else if(val && val.indexOf(i)>=0) l.classList.add("wrong");
+    });
+  }
+}
+
+/* рендер всего теста */
+function renderAll(){
+  container.innerHTML = "";
+  QUESTIONS.forEach(function(q,idx){
+    var t = q.type;
+    container.insertAdjacentHTML("beforeend", renderQ(q,idx,t));
+    var card = container.querySelector('.card[data-idx="'+idx+'"]');
+    if(t==="seq") setupSeq(card);
+    /* сохранить прежний ответ при повторном рендере */
+    var v = answers[idx];
+    if(v!==null){
+      if(t==="single"||t==="yn"){
+        var rad = card.querySelector('input[value="'+v+'"]');
+        if(rad) rad.checked = true;
+      } else if(t==="multi"){
+        v.forEach(function(i){ var el=card.querySelector('input[value="'+i+'"]'); if(el) el.checked=true; });
+      } else if(t==="short"){ if(card.querySelector(".short")) card.querySelector(".short").value = v; }
+      else if(t==="fill"){ if(card.querySelector(".fill")) card.querySelector(".fill").value = v; }
+      else if(t==="essay"){ if(card.querySelector(".essay")) card.querySelector(".essay").value = v; }
+      else if(t==="seq"){
+        var list = card.querySelector(".seq");
+        var order = v.slice();
+        var items = Array.prototype.slice.call(list.children);
+        while(list.firstChild) list.removeChild(list.firstChild);
+        order.forEach(function(i){ list.appendChild(items[i]); });
+        updateSeqNums(list);
+      } else if(t==="match"){
+        Array.prototype.slice.call(card.querySelectorAll(".matchsel")).forEach(function(s,i){
+          if(v[i]!==undefined) s.value = v[i];
+        });
+      }
+      if(checked) showFeedbackAt(idx);
+    }
+  });
+  updateSummary();
+  updateNavBtn();
+}
+
+function showFeedbackAt(idx){
+  var card = container.querySelector('.card[data-idx="'+idx+'"]');
+  var q = QUESTIONS[idx]; var t = q.type;
+  var v = currentValue(q,t,card);
+  answers[idx] = v;
+  var total = q.points||1;
+  var pts = pointsFor(q,t,v);
+  var ok = pts>0;
+  showFeedback(card,q,t,v,ok,pts,total);
+}
+
+/* сводка */
+function updateSummary(){
+  var done=0, score=0;
+  QUESTIONS.forEach(function(q,idx){
+    var t=q.type;
+    var v=answers[idx];
+    if(v!==null && v!=="" && !(v instanceof Array && v.length===0)){
+      // посчитать
+      if(v instanceof Array && (t==="multi")){ if(v.length>0) done++; }
+      else if(v instanceof Object && t==="match"){ var has=Object.keys(v).some(k=>v[k]!==""); if(has) done++; }
+      else if(v!=="") done++;
+      score += pointsFor(q,t,v);
+    }
+  });
+  document.getElementById("qDone").textContent = done;
+  document.getElementById("qScore").textContent = score;
+  document.getElementById("scoreWord").textContent = plural(score, "балл","балла","баллов");
+}
+
+function plural(n, one, few, many){
+  var m10 = n % 10, m100 = n % 100;
+  if(m10===1 && m100!==11) return one;
+  if(m10>=2 && m10<=4 && (m100<12 || m100>14)) return few;
+  return many;
+}
+
+function updateNavBtn(){
+  checkBtn.textContent = checked ? "Сбросить и пройти заново" : "Проверить";
+}
+
+/* перестройка: собрать текущие значения ещё раз (для live-содержимого) */
+function collectAll(){
+  var cards = container.querySelectorAll(".card");
+  Array.prototype.forEach.call(cards, function(card){
+    var idx = parseInt(card.dataset.idx,10);
+    var q = QUESTIONS[idx];
+    var v = currentValue(q, q.type, card);
+    answers[idx] = v;
+  });
+}
+
+checkBtn.addEventListener("click", function(){
+  if(!checked){
+    collectAll();
+    QUESTIONS.forEach(function(q,idx){
+      if(answers[idx]===null||answers[idx]===""||(answers[idx] instanceof Array&&answers[idx].length===0&&q.type==="multi"))
+        answers[idx] = null;
+      showFeedbackAt(idx);
+    });
+    checked = true;
+    /* подсветка в фильтрах и итоговый счёт уже пересчитаны */
+    updateSummary();
+    renderResultIntoNav();
+  } else {
+    checked = false;
+    answers = new Array(QUESTIONS.length).fill(null);
+    renderAll();
+  }
+  updateNavBtn();
+});
+
+/* итоговый результат встраивается под вопросами */
+function prettyAnswer(q, t, v){
+  if(v===null||v===undefined||v==="") return "— (нет ответа)";
+  if(t==="single"||t==="yn") return q.options[v] || "="+v;
+  if(t==="multi"){
+    return v.map(function(i){ return q.options[i][0]; }).join("; ");
+  }
+  if(t==="short"||t==="fill"||t==="essay") return String(v);
+  if(t==="seq"){
+    return v.map(function(i){
+      var label = q.items[parseInt(i,10)];
+      return label ? "● "+label : "● "+i;
+    }).join("\n");
+  }
+  if(t==="match"){
+    var out=[];
+    q.options.forEach(function(m,i){
+      if(v[i]!==undefined && v[i]!=="") out.push(m.left+" → "+q.rands[parseInt(v[i],10)]);
+    });
+    return out.join(" | ") || "— (нет ответа)";
+  }
+  return String(v);
+}
+
+function renderResultIntoNav(){
+  var old = document.getElementById("resultCard");
+  if(old) old.remove();
+  var total=0; QUESTIONS.forEach(q=>total+=q.points||1);
+  var score=0; QUESTIONS.forEach(function(q,idx){ score+=pointsFor(q,q.type,answers[idx]); });
+  var pct = Math.round(score/total*100);
+  var g = pct>=90?"Отлично":pct>=70?"Хорошо":pct>=50?"Удовлетворительно":"Нужна тренировка";
+  var box = document.createElement("div");
+  box.id = "resultCard";
+  box.className = "result hide-print";
+  box.innerHTML = '<div class="score">'+score+'<small> из '+total+'</small></div>'+
+    '<div class="progress"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="grade">'+g+' · '+pct+'%</div>'+
+    '<p class="msg">Вы ответили на вопросы теста по теме «Киберспорт и фиджитал спорт».</p>'+
+    '<ul class="legend">'+
+      '<li><span>Всего баллов</span><b>'+total+'</b></li>'+
+      '<li><span>Набрано баллов</span><b>'+score+'</b></li>'+
+      '<li><span>Процент</span><b>'+pct+'%</b></li>'+
+    '</ul>'+
+    '<div class="sheet-panel hide-print">'+
+      '<h3>Отправить результаты создателю сайта</h3>'+
+      '<p class="sheet-hint">Укажите ФИО и группу, затем нажмите «Отправить результаты». Ваш ответ уйдёт напрямую создателю сайта.</p>'+
+      '<input type="text" id="userName" placeholder="ФИО и группа (например: Иванов Иван, ИС-21)" aria-label="ФИО и группа" style="margin-bottom:10px;">'+
+      '<button type="button" class="sbtn" id="sendBtn">Отправить результаты</button>'+
+      '<div class="sstatus" id="sendStatus" aria-live="polite"></div>'+
+    '</div>';
+  container.parentNode.insertAdjacentElement("afterend", box);
+
+  /* Отправка */
+  box.querySelector("#sendBtn").addEventListener("click", function(){
+    var status = box.querySelector("#sendStatus");
+    var target = SCRIPT_URL_TARGET;
+    if(!target){
+      status.className = "sstatus err";
+      status.textContent = "Отправка не настроена: создатель сайта ещё не указал URL сбора ответов.";
+      return;
+    }
+
+    var payload = {
+      name: (document.getElementById("userName").value || "").trim(),
+      score: score,
+      total: total,
+      percent: pct,
+      grade: g,
+      answers: QUESTIONS.map(function(q,idx){
+        var v = answers[idx];
+        return {
+          n: idx+1,
+          type: q.type,
+          question: q.q,
+          answer: prettyAnswer(q,q.type,v)
+        };
+      })
+    };
+
+    status.className = "sstatus"; status.textContent = "Отправка…";
+    var x = new XMLHttpRequest();
+    x.open("POST", target);
+    x.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
+    x.onload = function(){
+      if(x.status>=200 && x.status<300){
+        status.className = "sstatus ok"; status.textContent = "✓ Результаты отправлены создателю сайта.";
+      } else {
+        status.className = "sstatus err"; status.textContent = "Ошибка сервера ("+x.status+"). Сообщите создателю сайта.";
+      }
+    };
+    x.onerror = function(){
+      status.className = "sstatus err"; status.textContent = "Не удалось отправить. Проверьте интернет.";
+    };
+    x.send(JSON.stringify(payload));
+  });
+}
+
+/* фильтры */
+var filters = document.getElementById("filters");
+var filterTypes = ["all","single","multi","yn","fill","seq","match","essay"];
+["Все","Выбор","Несколько","Да/Нет","Дополнение","Порядок","Соответствие","Свободный ответ"].forEach(function(lab,i){
+  var b=document.createElement("button");
+  b.textContent=lab;
+  if(i===0) b.classList.add("active");
+  b.dataset.filter=filterTypes[i];
+  b.addEventListener("click",function(){
+    filters.querySelectorAll("button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    var f=b.dataset.filter;
+    document.querySelectorAll(".card").forEach(function(c){
+      var t=QUESTIONS[parseInt(c.dataset.idx,10)].type;
+      c.style.display = (f==="all"||t===f)?"":"none";
+    });
+    document.getElementById("qFilter").textContent = b.textContent;
+  });
+  filters.appendChild(b);
+});
+
+renderAll();
+</script>
+</body>
+</html>
